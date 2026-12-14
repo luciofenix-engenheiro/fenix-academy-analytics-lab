@@ -6,8 +6,26 @@
   <meta name="description" content="Laboratório didático de eventos no Google Tag Manager e GA4. Sem pedidos ou pagamentos reais.">
   <title>Fênix Academy | Laboratório de Mensuração</title>
   <script>
-    // Cole o primeiro trecho de instalação do seu PRÓPRIO contêiner GTM
-    // aqui, imediatamente depois do <head>, quando chegar à etapa de teste.
+   <!-- Google Tag Manager -->
+<script>
+(function(w,d,s,l,i){
+  w[l]=w[l]||[];
+  w[l].push({
+    'gtm.start': new Date().getTime(),
+    event:'gtm.js'
+  });
+
+  var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),
+      dl=l!='dataLayer'?'&l='+l:'';
+
+  j.async=true;
+  j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+
+  f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXK5BK4N');
+</script>
+<!-- End Google Tag Manager -->
     window.dataLayer = window.dataLayer || [];
   </script>
   <style>
@@ -26,7 +44,16 @@
   </style>
 </head>
 <body>
-  <!-- Cole aqui o segundo trecho de instalação (noscript) do mesmo contêiner GTM, se aplicável. -->
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+  <iframe
+    src="https://www.googletagmanager.com/ns.html?id=GTM-TXK5BK4N"
+    height="0"
+    width="0"
+    style="display:none;visibility:hidden">
+  </iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
   <header><div class="wrap"><div class="eyebrow">Fênix Academy Lab • Projeto de estudo</div><h1>Jornada de compra simulada</h1><p>Entenda como eventos de um site podem ser enviados ao Google Tag Manager.</p></div></header>
   <main class="wrap">
     <div class="banner"><b>Ambiente didático:</b> nenhum produto, pedido, pagamento ou cliente é real. Os eventos abaixo são deliberadamente nomeados <code>lab_*</code> para não parecerem vendas reais.</div>
