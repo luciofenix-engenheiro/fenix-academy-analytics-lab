@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Laboratório didático de eventos no Google Tag Manager e GA4. Sem pedidos ou pagamentos reais.">
+  <title>Fênix Academy | Laboratório de Mensuração</title>
+  <script>
+    // Cole o primeiro trecho de instalação do seu PRÓPRIO contêiner GTM
+    // aqui, imediatamente depois do <head>, quando chegar à etapa de teste.
+    window.dataLayer = window.dataLayer || [];
+  </script>
+  <style>
+    :root {font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#182334;background:#f4f7fb}
+    *{box-sizing:border-box}body{margin:0}header{background:#12213e;color:white;padding:2rem 1.25rem}
+    .wrap{max-width:900px;margin:auto}h1{font-size:clamp(1.65rem,4vw,2.7rem);margin:.2rem 0}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:#82dcbe;font-weight:700}
+    main{padding:1.6rem 1.25rem 3rem}.banner{background:#fff2db;border:1px solid #efd39a;color:#6d501d;border-radius:10px;padding:1rem 1.1rem;font-size:.95rem;margin-bottom:1.4rem}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem}@media(max-width:680px){.grid{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid #dfe7f2;border-radius:14px;padding:1.3rem;box-shadow:0 5px 20px #12213e0a}
+    .item{background:linear-gradient(130deg,#2b5488,#179976);height:140px;border-radius:10px;display:grid;place-items:center;font-size:4rem}
+    h2{font-size:1.1rem;margin:.8rem 0}.sub{color:#52647d;font-size:.92rem;line-height:1.6}button{width:100%;border:0;border-radius:9px;background:#157b6d;color:#fff;padding:.9rem;margin-top:.6rem;font-size:.95rem;font-weight:650;cursor:pointer}
+    button:hover{filter:brightness(1.05)}button:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}button.secondary{background:#2a548d}button.tertiary{background:#46546b}
+    .stat{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #edf0f5}small{color:#617089}
+    #log{max-height:290px;overflow:auto;padding-left:0;list-style:none;font: .81rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+    #log li{padding:.4rem 0;border-bottom:1px solid #eff2f5;word-break:break-word}footer{font-size:.82rem;color:#58677e;margin-top:1.2rem}
+  </style>
+</head>
+<body>
+  <!-- Cole aqui o segundo trecho de instalação (noscript) do mesmo contêiner GTM, se aplicável. -->
+  <header><div class="wrap"><div class="eyebrow">Fênix Academy Lab • Projeto de estudo</div><h1>Jornada de compra simulada</h1><p>Entenda como eventos de um site podem ser enviados ao Google Tag Manager.</p></div></header>
+  <main class="wrap">
+    <div class="banner"><b>Ambiente didático:</b> nenhum produto, pedido, pagamento ou cliente é real. Os eventos abaixo são deliberadamente nomeados <code>lab_*</code> para não parecerem vendas reais.</div>
+    <div class="grid">
+      <section class="card" aria-label="Produto fictício"><div class="item" role="img" aria-label="Ícone de mochila">🎒</div><h2>Mochila de demonstração</h2><p class="sub">Produto fictício, usado exclusivamente para ensinar mensuração digital.</p><p><b>R$ 129,00</b> <small>valor ilustrativo</small></p>
+        <button id="view" type="button">1. Ver detalhes do produto</button>
+        <button id="cart" type="button" class="secondary">2. Adicionar ao carrinho</button>
+        <button id="checkout" type="button" class="secondary">3. Iniciar checkout simulado</button>
+        <button id="finish" type="button" class="tertiary">4. Concluir pedido de demonstração</button>
+        <p class="sub" id="notice" role="status" aria-live="polite">Clique nos botões na ordem para simular a jornada.</p>
+      </section>
+      <section class="card" aria-label="Painel de eventos"><h2>Eventos gerados no navegador</h2><p class="sub">Este painel mostra apenas os eventos enviados ao <code>dataLayer</code>. <b>Não prova</b> que chegaram ao GA4. Isso será validado no Preview e no DebugView.</p>
+        <div class="stat"><span>Eventos gerados nesta visita</span><strong id="count">0</strong></div>
+        <div class="stat"><span>Último evento</span><strong id="last">Nenhum</strong></div>
+        <ol id="log"><li>Aguardando interação...</li></ol>
+      </section>
+    </div>
+    <footer>Projeto educacional independente. Não armazena dados pessoais, não recebe pagamentos e não representa empresa ou loja real.</footer>
+  </main>
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const names = {
+        view: 'lab_view_item',
+        cart: 'lab_add_to_cart',
+        checkout: 'lab_begin_checkout',
+        finish: 'lab_complete_order'
+      };
+      const sequence = {view:0,cart:1,checkout:2,finish:3};
+      let stage = -1, count = 0;
+      for (const [id, eventName] of Object.entries(names)) {
+        $(id).addEventListener('click', () => {
+          if (sequence[id] > stage + 1) {
+            $('notice').textContent = 'Para a simulação sequencial, execute primeiro as etapas anteriores.';
+            return;
+          }
+          stage = Math.max(stage, sequence[id]);
+          const payload = {event:eventName, lab_environment:'training', lab_item:'mochila-demo', lab_step:sequence[id]+1};
+          window.dataLayer.push(payload);
+          count++;
+          $('count').textContent = String(count);
+          $('last').textContent = eventName;
+          $('notice').textContent = 'Evento didático gerado: ' + eventName;
+          if (count === 1) $('log').replaceChildren();
+          const li = document.createElement('li');
+          li.textContent = new Date().toLocaleTimeString('pt-BR') + ' • ' + eventName;
+          $('log').prepend(li);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
